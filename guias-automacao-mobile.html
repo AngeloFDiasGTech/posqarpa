@@ -142,10 +142,11 @@
             <p>Material rápido de consulta para o setup Android, Appium + WebdriverIO e testes Mobile Web com Cypress.</p>
             <nav class="guide-nav" aria-label="Navegação dos guias">
                 <a href="#setup">Setup Android</a>
+                <a href="#inspector">Appium Inspector</a>
                 <a href="#seletores">Seletores</a>
                 <a href="#wdio">Cola WDIO</a>
-                <a href="#cypress">Cola Cypress</a>
                 <a href="#erros">Erros comuns</a>
+                <a href="#cypress">Cola Cypress</a>
                 <a href="#prompts">Prompts para IA</a>
                 <a href="#glossario">Glossário</a>
             </nav>
@@ -174,6 +175,40 @@ appium driver doctor uiautomator2
 appium driver list --installed
 appium</code></pre>
                 <p>O comando final inicia o servidor Appium; mantenha esse terminal aberto durante os testes. O comando doctor é executado pelo driver UiAutomator2 instalado.</p>
+            </section>
+
+            <section class="guide-card" id="inspector">
+                <h2>Appium Inspector: conectar ao app e ler o XML</h2>
+                <p>O Inspector abre uma sessão Appium no emulador, permite explorar a tela e mostra os identificadores dos elementos. Deixe o servidor iniciado com <code>appium</code> aberto em outro terminal.</p>
+                <ol>
+                    <li>Baixe e instale o <a href="https://github.com/appium/appium-inspector/releases" target="_blank" rel="noopener noreferrer">Appium Inspector</a> e confirme que o emulador está ligado.</li>
+                    <li>Na aba <strong>JSON Representation</strong>, use o exemplo abaixo. Ajuste o caminho do APK para onde você salvou o <code>mda-2.2.0-25.apk</code>.</li>
+                    <li>Salve a configuração com <strong>Save As...</strong> (por exemplo, “My Demo App”) e clique em <strong>Start Session</strong>.</li>
+                    <li>Com a sessão aberta, explore a tela e confira os atributos no painel de origem/hierarquia.</li>
+                </ol>
+                <pre><code>{
+  "platformName": "Android",
+  "appium:automationName": "UiAutomator2",
+  "appium:deviceName": "Android Emulator",
+  "appium:app": "C:\\apks\\mda-2.2.0-25.apk",
+  "appium:autoGrantPermissions": true
+}</code></pre>
+                <p class="guide-note">O caminho acima é um exemplo: coloque o APK nessa pasta ou troque pelo caminho absoluto correto. No JSON, cada barra invertida do caminho do Windows deve ser duplicada (<code>\\</code>).</p>
+                <h3>Copiar o XML e encontrar seletores</h3>
+                <p>Use <strong>Copy XML Source to Clipboard</strong> para copiar a hierarquia da tela. Esse XML é uma referência da árvore de elementos da interface; pode ser colado no prompt de QA Mobile Sênior abaixo para pedir ajuda com seletores.</p>
+                <table>
+                    <thead>
+                        <tr><th>Elemento no My Demo App</th><th>Atributo inspecionado</th><th>Seletor WDIO</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Menu hambúrguer</td><td><code>content-desc: View menu</code></td><td><code>~View menu</code></td></tr>
+                        <tr><td>Item Login</td><td><code>content-desc: Login Menu Item</code></td><td><code>~Login Menu Item</code></td></tr>
+                        <tr><td>Campo Username</td><td><code>resource-id: com.saucelabs.mydemoapp.android:id/nameET</code></td><td><code>id=com.saucelabs.mydemoapp.android:id/nameET</code></td></tr>
+                        <tr><td>Campo Password</td><td><code>resource-id: com.saucelabs.mydemoapp.android:id/passwordET</code></td><td><code>id=com.saucelabs.mydemoapp.android:id/passwordET</code></td></tr>
+                        <tr><td>Botão Login</td><td><code>content-desc: Tap to login with given credentials</code></td><td><code>~Tap to login with given credentials</code></td></tr>
+                    </tbody>
+                </table>
+                <p class="guide-note">Os valores são exemplos do APK da aula; confirme sempre o XML da tela e a versão do app que está usando.</p>
             </section>
 
             <section class="guide-card" id="seletores">
@@ -211,6 +246,18 @@ await expect(titulo).toHaveText('Products')</code></pre>
                 <p>As asserções <code>toBeDisplayed()</code> e <code>toHaveText()</code> fazem parte do expect-webdriverio integrado ao runner WDIO.</p>
             </section>
 
+            <section class="guide-card" id="erros">
+                <h2>Guia de erros comuns</h2>
+                <ul>
+                    <li><strong><code>ANDROID_HOME</code> não encontrado:</strong> confirme o caminho do SDK no Android Studio, a variável e o <code>Path</code>; abra um terminal novo.</li>
+                    <li><strong><code>JAVA_HOME</code> não encontrado:</strong> aponte para a raiz do JDK (não para a pasta <code>bin</code>) e confira <code>%JAVA_HOME%\bin</code> no <code>Path</code>.</li>
+                    <li><strong>Emulador não aparece:</strong> inicie o AVD no Device Manager e confira com <code>adb devices</code>.</li>
+                    <li><strong>Driver não instalado:</strong> execute <code>appium driver list --installed</code>; se faltar, instale com <code>appium driver install uiautomator2</code>.</li>
+                    <li><strong>Appium não responde:</strong> confirme que o servidor está iniciado e mantenha o terminal do comando <code>appium</code> aberto.</li>
+                    <li><strong>Teste falha ou retorna valor vazio:</strong> verifique se esqueceu algum <code>await</code> e se esperou o elemento com <code>waitForDisplayed()</code>.</li>
+                </ul>
+            </section>
+
             <section class="guide-card" id="cypress">
                 <h2>Cola Cypress: Mobile Web</h2>
                 <p><code>cy.viewport()</code> simula dimensões de viewport para validar o layout web responsivo; não substitui testes em aparelho real nem automatiza um app nativo.</p>
@@ -237,18 +284,6 @@ await expect(titulo).toHaveText('Products')</code></pre>
                     <li>Teste conteúdo, validações e navegação em viewport pequeno; considere também rotação e diferentes tamanhos de tela.</li>
                 </ul>
                 <p>O <code>@badeball/cypress-cucumber-preprocessor</code> adiciona suporte a cenários Gherkin ao Cypress; ele não é requisito para usar <code>cy.viewport()</code>.</p>
-            </section>
-
-            <section class="guide-card" id="erros">
-                <h2>Guia de erros comuns</h2>
-                <ul>
-                    <li><strong><code>ANDROID_HOME</code> não encontrado:</strong> confirme o caminho do SDK no Android Studio, a variável e o <code>Path</code>; abra um terminal novo.</li>
-                    <li><strong><code>JAVA_HOME</code> não encontrado:</strong> aponte para a raiz do JDK (não para a pasta <code>bin</code>) e confira <code>%JAVA_HOME%\bin</code> no <code>Path</code>.</li>
-                    <li><strong>Emulador não aparece:</strong> inicie o AVD no Device Manager e confira com <code>adb devices</code>.</li>
-                    <li><strong>Driver não instalado:</strong> execute <code>appium driver list --installed</code>; se faltar, instale com <code>appium driver install uiautomator2</code>.</li>
-                    <li><strong>Appium não responde:</strong> confirme que o servidor está iniciado e mantenha o terminal do comando <code>appium</code> aberto.</li>
-                    <li><strong>Teste falha ou retorna valor vazio:</strong> verifique se esqueceu algum <code>await</code> e se esperou o elemento com <code>waitForDisplayed()</code>.</li>
-                </ul>
             </section>
 
             <section class="guide-card" id="prompts">

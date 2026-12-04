@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Checklist de setup Android, seletores Appium, comandos WDIO, Cypress Mobile Web e materiais de apoio.">
+    <title>Guias de Automação Mobile | QA e RPA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .guide-page {
+            padding-top: 2rem;
+            padding-bottom: 3rem;
+        }
+        .guide-top {
+            margin-bottom: 2rem;
+        }
+        .guide-top a,
+        .guide-nav a {
+            color: var(--cor-secundaria);
+            text-decoration: none;
+        }
+        .guide-top h1 {
+            margin-top: 1rem;
+            color: var(--cor-primaria);
+            font-size: clamp(1.7rem, 5vw, 2.5rem);
+        }
+        .guide-top p,
+        .guide-card p {
+            color: var(--cor-texto-secundario);
+        }
+        .guide-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem 1rem;
+            margin-top: 1rem;
+        }
+        .guide-card {
+            background: var(--cor-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 20px var(--cor-sombra);
+            margin-bottom: 1.25rem;
+            padding: clamp(1rem, 4vw, 1.5rem);
+            scroll-margin-top: 6rem;
+        }
+        .guide-card h2 {
+            color: var(--cor-secundaria);
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+        .guide-card h3 {
+            color: var(--cor-primaria);
+            font-size: 1rem;
+            margin: 1.25rem 0 0.5rem;
+        }
+        .guide-card ul,
+        .guide-card ol {
+            margin: 0.5rem 0 0.75rem 1.4rem;
+        }
+        .guide-card li {
+            margin-bottom: 0.35rem;
+        }
+        .guide-card a {
+            color: var(--cor-secundaria);
+            overflow-wrap: anywhere;
+        }
+        .guide-card pre {
+            background: #171a20;
+            border-radius: 6px;
+            color: #f0f0f0;
+            margin: 0.75rem 0;
+            overflow-x: auto;
+            padding: 1rem;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+        .guide-card code {
+            font-family: Consolas, "Courier New", monospace;
+        }
+        .guide-card table {
+            border-collapse: collapse;
+            display: block;
+            margin: 0.75rem 0;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+        .guide-card th,
+        .guide-card td {
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 0.5rem 0.75rem;
+            text-align: left;
+            vertical-align: top;
+        }
+        .guide-card th {
+            color: var(--cor-primaria);
+        }
+        .guide-note {
+            border-left: 3px solid var(--cor-primaria);
+            margin-top: 1rem;
+            padding-left: 0.8rem;
+        }
+        @media print {
+            body {
+                background: #fff;
+                color: #111;
+                padding: 0;
+            }
+            .guide-card {
+                background: #fff;
+                border: 1px solid #bbb;
+                box-shadow: none;
+                break-inside: avoid;
+            }
+            .guide-card h2,
+            .guide-card h3,
+            .guide-top h1,
+            .guide-card a,
+            .guide-top a,
+            .guide-nav a {
+                color: #111;
+            }
+            .guide-card p,
+            .guide-top p {
+                color: #333;
+            }
+            .site-footer-bottom,
+            .cursor-light {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+    <div class="container guide-page">
+        <header class="guide-top">
+            <a href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar ao Módulo 3</a>
+            <h1>Guias de Automação Mobile</h1>
+            <p>Material rápido de consulta para o setup Android, Appium + WebdriverIO e testes Mobile Web com Cypress.</p>
+            <nav class="guide-nav" aria-label="Navegação dos guias">
+                <a href="#setup">Setup Android</a>
+                <a href="#seletores">Seletores</a>
+                <a href="#wdio">Cola WDIO</a>
+                <a href="#cypress">Cola Cypress</a>
+                <a href="#erros">Erros comuns</a>
+                <a href="#prompts">Prompts para IA</a>
+                <a href="#glossario">Glossário</a>
+            </nav>
+        </header>
+
+        <main id="main-content">
+            <section class="guide-card" id="setup">
+                <h2>Checklist de setup Android</h2>
+                <ol>
+                    <li>Instale o <a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer">Node.js LTS</a> e confira <code>node -v</code> e <code>npm -v</code>.</li>
+                    <li>Instale o <a href="https://adoptium.net/temurin/releases/" target="_blank" rel="noopener noreferrer">Eclipse Temurin JDK 17 ou 21</a> e confira <code>java -version</code>.</li>
+                    <li>Instale o <a href="https://developer.android.com/studio" target="_blank" rel="noopener noreferrer">Android Studio</a>. No SDK Manager, instale Android SDK Platform-Tools e Android SDK Command-line Tools (latest); crie e inicie um dispositivo virtual (AVD) no Device Manager.</li>
+                    <li>Configure as variáveis de ambiente do Windows. Use a pasta do SDK mostrada em Android Studio &gt; SDK Manager (normalmente <code>%LOCALAPPDATA%\Android\Sdk</code>).</li>
+                </ol>
+                <h3>Variáveis de ambiente</h3>
+                <ul>
+                    <li><code>JAVA_HOME</code>: diretório raiz do JDK (a pasta que contém <code>bin</code>).</li>
+                    <li><code>ANDROID_HOME</code>: diretório raiz do Android SDK.</li>
+                    <li>Adicione ao <code>Path</code>: <code>%JAVA_HOME%\bin</code>, <code>%ANDROID_HOME%\platform-tools</code>, <code>%ANDROID_HOME%\emulator</code> e <code>%ANDROID_HOME%\cmdline-tools\latest\bin</code>.</li>
+                </ul>
+                <p>Abra um terminal novo e confira <code>java -version</code>, <code>adb --version</code> e <code>adb devices</code>. O emulador iniciado deve aparecer como dispositivo.</p>
+                <h3>Appium 2 e driver</h3>
+                <pre><code>npm install --global appium@2
+appium driver install uiautomator2
+appium driver doctor uiautomator2
+appium driver list --installed
+appium</code></pre>
+                <p>O comando final inicia o servidor Appium; mantenha esse terminal aberto durante os testes. O comando doctor é executado pelo driver UiAutomator2 instalado.</p>
+            </section>
+
+            <section class="guide-card" id="seletores">
+                <h2>Cola de seletores Appium</h2>
+                <p>Ordem sugerida: identificador de acessibilidade primeiro, ID nativo em seguida e XPath apenas quando necessário.</p>
+                <table>
+                    <thead>
+                        <tr><th>Estratégia</th><th>Exemplo WDIO</th><th>Quando usar</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Accessibility ID (<code>~</code>)</td><td><code>await $('~login-button')</code></td><td>Preferencial: identificador estável destinado à acessibilidade.</td></tr>
+                        <tr><td>ID (<code>id=</code>)</td><td><code>await $('id=username')</code></td><td>Quando houver um resource-id conhecido e único.</td></tr>
+                        <tr><td>XPath</td><td><code>await $('//android.widget.Button[@text="Login"]')</code></td><td>Último recurso; prefira XPath curto e relativo a atributos estáveis.</td></tr>
+                    </tbody>
+                </table>
+                <p class="guide-note">Confirme os valores na hierarquia XML do Appium Inspector. Evite XPath absoluto longo e seletores baseados somente em posição ou texto que muda com frequência.</p>
+            </section>
+
+            <section class="guide-card" id="wdio">
+                <h2>Cola WebdriverIO v9</h2>
+                <p>Os comandos WebdriverIO são assíncronos. Use <code>await</code> nas interações e nas asserções de elemento.</p>
+                <pre><code>const campo = await $('~username')
+await campo.waitForDisplayed({ timeout: 5000 })
+await campo.setValue('standard_user')
+await campo.clearValue()
+
+const botao = await $('~login-button')
+await botao.click()
+
+const titulo = await $('~products-title')
+const texto = await titulo.getText()
+await expect(titulo).toBeDisplayed()
+await expect(titulo).toHaveText('Products')</code></pre>
+                <p>Interações principais: <code>click()</code>, <code>setValue()</code>, <code>clearValue()</code>, <code>getText()</code>. Para sincronização, prefira <code>waitForDisplayed()</code> e outras esperas explícitas ao invés de pausas fixas.</p>
+                <p>As asserções <code>toBeDisplayed()</code> e <code>toHaveText()</code> fazem parte do expect-webdriverio integrado ao runner WDIO.</p>
+            </section>
+
+            <section class="guide-card" id="cypress">
+                <h2>Cola Cypress: Mobile Web</h2>
+                <p><code>cy.viewport()</code> simula dimensões de viewport para validar o layout web responsivo; não substitui testes em aparelho real nem automatiza um app nativo.</p>
+                <pre><code>describe('layout mobile', () =&gt; {
+  it('mantém a página utilizável no celular', () =&gt; {
+    cy.viewport('iphone-xr')
+    cy.visit('https://www.saucedemo.com/')
+
+    cy.get('[data-test="username"]').should('be.visible')
+    cy.get('[data-test="password"]').should('be.visible')
+    cy.get('[data-test="login-button"]').should('be.visible')
+
+    cy.document().then((doc) =&gt; {
+      expect(doc.documentElement.scrollWidth)
+        .to.be.at.most(doc.documentElement.clientWidth)
+    })
+  })
+})</code></pre>
+                <h3>Viewports e aspectos a validar</h3>
+                <ul>
+                    <li>Presets documentados: <code>iphone-xr</code> (414 × 896) e <code>samsung-s10</code> (360 × 760).</li>
+                    <li>Tamanho customizado: <code>cy.viewport(360, 740)</code>.</li>
+                    <li>Confira cards empilhados, ausência de rolagem horizontal, menu hambúrguer funcional e campos/botões visíveis e utilizáveis.</li>
+                    <li>Teste conteúdo, validações e navegação em viewport pequeno; considere também rotação e diferentes tamanhos de tela.</li>
+                </ul>
+                <p>O <code>@badeball/cypress-cucumber-preprocessor</code> adiciona suporte a cenários Gherkin ao Cypress; ele não é requisito para usar <code>cy.viewport()</code>.</p>
+            </section>
+
+            <section class="guide-card" id="erros">
+                <h2>Guia de erros comuns</h2>
+                <ul>
+                    <li><strong><code>ANDROID_HOME</code> não encontrado:</strong> confirme o caminho do SDK no Android Studio, a variável e o <code>Path</code>; abra um terminal novo.</li>
+                    <li><strong><code>JAVA_HOME</code> não encontrado:</strong> aponte para a raiz do JDK (não para a pasta <code>bin</code>) e confira <code>%JAVA_HOME%\bin</code> no <code>Path</code>.</li>
+                    <li><strong>Emulador não aparece:</strong> inicie o AVD no Device Manager e confira com <code>adb devices</code>.</li>
+                    <li><strong>Driver não instalado:</strong> execute <code>appium driver list --installed</code>; se faltar, instale com <code>appium driver install uiautomator2</code>.</li>
+                    <li><strong>Appium não responde:</strong> confirme que o servidor está iniciado e mantenha o terminal do comando <code>appium</code> aberto.</li>
+                    <li><strong>Teste falha ou retorna valor vazio:</strong> verifique se esqueceu algum <code>await</code> e se esperou o elemento com <code>waitForDisplayed()</code>.</li>
+                </ul>
+            </section>
+
+            <section class="guide-card" id="prompts">
+                <h2>Modelos de prompt para IA</h2>
+                <h3>Web — Prompt dos 4 Pilares</h3>
+                <p>Modelo editável organizado em papel, contexto, tarefa e critérios de resposta:</p>
+                <pre><code>PAPEL: Atue como QA de automação Web com experiência em Cypress.
+CONTEXTO: Vou testar [aplicação/fluxo]. Requisitos: [cole os requisitos].
+TAREFA: Crie cenários de teste e, quando solicitado, implemente-os com Cypress.
+CRITÉRIOS: Use seletores estáveis existentes; não invente atributos ou regras.
+Cubra caminhos positivos, negativos e limites. Explique os riscos e entregue
+os cenários em [formato desejado]. Se faltar informação, pergunte antes de assumir.</code></pre>
+                <h3>QA Mobile Sênior — Appium 2 + WDIO v9</h3>
+                <pre><code>Atue como QA Mobile Sênior, especialista em Appium 2 e WebdriverIO v9.
+Com base no fluxo esperado abaixo e no XML do Appium Inspector, proponha ou
+implemente testes claros e confiáveis.
+
+Regras:
+- Priorize Accessibility ID; use id= quando não houver Accessibility ID.
+- Use XPath somente como último recurso; não use XPath absoluto extenso.
+- Use async/await em todos os comandos assíncronos.
+- Aguarde elementos com waitForDisplayed(); não use driver.pause().
+- Não invente seletores, atributos, comportamento ou dados ausentes.
+- Indique qualquer informação que esteja faltando.
+
+Fluxo/requisitos:
+[descreva o comportamento esperado]
+
+XML copiado do Appium Inspector:
+[cole aqui o XML da tela relevante]</code></pre>
+                <p class="guide-note">Para uma recomendação de seletor específica, copie do Inspector o XML da tela relevante junto com o prompt.</p>
+            </section>
+
+            <section class="guide-card" id="glossario">
+                <h2>Glossário curto</h2>
+                <ul>
+                    <li><strong>Desired Capabilities:</strong> parâmetros de sessão que descrevem plataforma, dispositivo, aplicação e configurações desejadas. Em versões atuais do protocolo, são enviados como capabilities W3C.</li>
+                    <li><strong>Driver:</strong> componente do Appium que traduz comandos de automação para uma plataforma ou tecnologia, como UiAutomator2 no Android.</li>
+                    <li><strong>Servidor Appium:</strong> serviço que recebe comandos do cliente de automação e os encaminha ao driver instalado.</li>
+                    <li><strong>App Source:</strong> origem/caminho do aplicativo que será instalado ou aberto, por exemplo o caminho de um APK.</li>
+                    <li><strong>Accessibility ID:</strong> identificador acessível e estável exposto pela aplicação para localizar um elemento; costuma ser a primeira opção de seletor.</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
